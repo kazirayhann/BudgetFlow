@@ -1,0 +1,108 @@
+<resources>
+    <string name="app_name">BudgetFlow</string>
+
+    <!-- Navigation -->
+    <string name="nav_overview">Overview</string>
+    <string name="nav_transactions">Ledger</string>
+    <string name="nav_budgets">Budgets</string>
+    <string name="nav_insights">Insights</string>
+
+    <!-- Auth / Welcome -->
+    <string name="auth_eyebrow">PERSONAL LEDGER</string>
+    <string name="auth_headline">Master your money, effortlessly.</string>
+    <string name="auth_subtitle">Track daily spending, set monthly category caps, and keep your finances synced securely across devices.</string>
+    <string name="auth_feature_sync_title">Real-time Cloud Sync</string>
+    <string name="auth_feature_sync_desc">Encrypted backup tied directly to your Google account.</string>
+    <string name="auth_feature_limits_title">Smart Category Limits</string>
+    <string name="auth_feature_limits_desc">Spot overruns early with live monthly budget progress.</string>
+    <string name="auth_feature_insights_title">Clear Spending Breakdown</string>
+    <string name="auth_feature_insights_desc">Visual category rings and daily spending rhythms at a glance.</string>
+    <string name="auth_sign_in_button">Sign in with Google</string>
+    <string name="auth_checking_session">Restoring your session…</string>
+    <string name="auth_hero_cd">BudgetFlow finance illustration</string>
+
+    <!-- Overview -->
+    <string name="overview_net_balance">Monthly Net Balance</string>
+    <string name="overview_income">Income</string>
+    <string name="overview_expenses">Expenses</string>
+    <string name="overview_monthly_budget">Monthly Budget</string>
+    <string name="overview_no_budget_yet">No limits set yet</string>
+    <string name="overview_quick_expense">Expense</string>
+    <string name="overview_quick_income">Income</string>
+    <string name="overview_quick_budget">Set Limit</string>
+    <string name="overview_top_categories">Top Spending</string>
+    <string name="overview_recent_activity">Recent Activity</string>
+    <string name="overview_see_all">See all</string>
+    <string name="overview_empty_title">Fresh ledger for this month</string>
+    <string name="overview_empty_subtitle">Tap the + button to log your first expense or income entry.</string>
+
+    <!-- Transactions / Ledger -->
+    <string name="ledger_title">Ledger</string>
+    <string name="ledger_search_placeholder">Search merchant, category, or note</string>
+    <string name="ledger_filter_all">All</string>
+    <string name="ledger_filter_expenses">Expenses</string>
+    <string name="ledger_filter_income">Income</string>
+    <string name="ledger_empty_title">No transactions found</string>
+    <string name="ledger_empty_subtitle">Try switching months, clearing filters, or adding a new entry.</string>
+    <string name="ledger_add_cd">Add transaction</string>
+
+    <!-- Budgets -->
+    <string name="budgets_title">Category Budgets</string>
+    <string name="budgets_total_allocated">Allocated</string>
+    <string name="budgets_total_spent">Spent</string>
+    <string name="budgets_remaining">Remaining</string>
+    <string name="budgets_over_budget">Over limit</string>
+    <string name="budgets_add_button">Add Limit</string>
+    <string name="budgets_unbudgeted_header">Quick Add Limits</string>
+    <string name="budgets_empty_title">Set your first monthly cap</string>
+    <string name="budgets_empty_subtitle">Create spending limits for groceries, dining, or utilities to stay on track.</string>
+
+    <!-- Insights & Profile -->
+    <string name="insights_title">Spending Insights</string>
+    <string name="insights_breakdown_title">Category Breakdown</string>
+    <string name="insights_daily_rhythm_title">Spending Rhythm</string>
+    <string name="insights_savings_rate">Savings Rate</string>
+    <string name="insights_daily_avg">Daily Avg Spend</string>
+    <string name="insights_largest_expense">Largest Expense</string>
+    <string name="insights_entries_count">Entries Logged</string>
+    <string name="insights_empty_chart">Log expenses this month to see your breakdown chart.</string>
+    <string name="profile_section_title">Account &amp; Preferences</string>
+    <string name="profile_currency_label">Display Currency</string>
+    <string name="profile_sign_out">Sign out</string>
+    <string name="profile_synced_badge">Cloud Sync Active</string>
+
+    <!-- Transaction Sheet -->
+    <string name="sheet_new_transaction">New Entry</string>
+    <string name="sheet_edit_transaction">Edit Entry</string>
+    <string name="sheet_amount_label">Amount</string>
+    <string name="sheet_title_label">Merchant or Description</string>
+    <string name="sheet_title_placeholder">e.g. Trader Joe\'s, Rent, Freelance</string>
+    <string name="sheet_category_label">Category</string>
+    <string name="sheet_date_label">Date</string>
+    <string name="sheet_note_label">Note (Optional)</string>
+    <string name="sheet_note_placeholder">Add a quick memo…</string>
+    <string name="sheet_save">Save Entry</string>
+    <string name="sheet_update">Update Entry</string>
+    <string name="sheet_delete">Delete</string>
+
+    <!-- Budget Sheet -->
+    <string name="sheet_new_budget">Set Category Limit</string>
+    <string name="sheet_edit_budget">Edit Category Limit</string>
+    <string name="sheet_limit_label">Monthly Limit</string>
+    <string name="sheet_save_budget">Save Limit</string>
+
+    <!-- Common & Errors -->
+    <string name="common_cancel">Cancel</string>
+    <string name="common_confirm_delete">Delete</string>
+    <string name="common_retry">Retry</string>
+    <string name="common_prev_month_cd">Previous month</string>
+    <string name="common_next_month_cd">Next month</string>
+    <string name="common_close_cd">Close</string>
+    <string name="delete_tx_confirm_title">Delete transaction?</string>
+    <string name="delete_tx_confirm_body">This entry will be permanently removed from your cloud ledger.</string>
+    <string name="delete_budget_confirm_title">Remove budget limit?</string>
+    <string name="delete_budget_confirm_body">Your logged transactions will remain intact; only this monthly limit will be removed.</string>
+    <string name="error_generic_load">Unable to sync your budget data right now.</string>
+    <string name="error_invalid_amount">Enter a valid amount greater than zero.</string>
+    <string name="error_invalid_title">Enter a short title (1–80 characters).</string>
+</resources>

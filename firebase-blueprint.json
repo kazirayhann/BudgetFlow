@@ -1,0 +1,201 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Personal preferences and currency settings for an authenticated BudgetFlow user.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the profile owner."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Display name shown in the user profile card (0-80 characters)."
+        },
+        "currencyCode": {
+          "type": "string",
+          "enum": ["USD", "EUR", "GBP", "BDT", "INR", "JPY", "CAD", "AUD"],
+          "description": "Preferred ISO 4217 currency code for formatting amounts."
+        },
+        "monthlyIncomeGoalCents": {
+          "type": "integer",
+          "description": "Optional target monthly income in integer minor currency units (cents)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the profile was created; clients must submit FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the latest profile update; clients must submit FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "currencyCode",
+        "monthlyIncomeGoalCents",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Transaction": {
+      "title": "Transaction",
+      "description": "An income or expense ledger entry owned by a user.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the transaction owner."
+        },
+        "title": {
+          "type": "string",
+          "description": "Merchant or short transaction title (1-80 characters)."
+        },
+        "type": {
+          "type": "string",
+          "enum": ["EXPENSE", "INCOME"],
+          "description": "Transaction direction."
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "GROCERIES",
+            "DINING",
+            "HOUSING",
+            "TRANSPORT",
+            "UTILITIES",
+            "ENTERTAINMENT",
+            "HEALTH",
+            "SHOPPING",
+            "TRAVEL",
+            "SUBSCRIPTIONS",
+            "EDUCATION",
+            "OTHER_EXPENSE",
+            "SALARY",
+            "FREELANCE",
+            "INVESTMENTS",
+            "GIFTS",
+            "OTHER_INCOME"
+          ],
+          "description": "Spending or income category."
+        },
+        "amountCents": {
+          "type": "integer",
+          "description": "Positive transaction amount in integer minor units (cents)."
+        },
+        "monthKey": {
+          "type": "string",
+          "description": "Year-month grouping key formatted as YYYY-MM."
+        },
+        "transactionDateMillis": {
+          "type": "integer",
+          "description": "Epoch milliseconds of the transaction date."
+        },
+        "note": {
+          "type": "string",
+          "description": "Optional memo or note (0-240 characters, omitted when blank)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when created; clients must submit FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when last modified; clients must submit FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "type",
+        "category",
+        "amountCents",
+        "monthKey",
+        "transactionDateMillis",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CategoryBudget": {
+      "title": "Category Budget",
+      "description": "Monthly spending cap for a specific expense category.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the budget owner."
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "GROCERIES",
+            "DINING",
+            "HOUSING",
+            "TRANSPORT",
+            "UTILITIES",
+            "ENTERTAINMENT",
+            "HEALTH",
+            "SHOPPING",
+            "TRAVEL",
+            "SUBSCRIPTIONS",
+            "EDUCATION",
+            "OTHER_EXPENSE"
+          ],
+          "description": "Expense category this budget limit applies to."
+        },
+        "monthKey": {
+          "type": "string",
+          "description": "Target month formatted as YYYY-MM."
+        },
+        "limitCents": {
+          "type": "integer",
+          "description": "Positive monthly spending limit in integer minor units (cents)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when created; clients must submit FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when updated; clients must submit FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "category",
+        "monthKey",
+        "limitCents",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserProfile"
+      },
+      "description": "User profile document storing currency preference and income goal."
+    },
+    "/users/{userId}/transactions/{transactionId}": {
+      "schema": {
+        "$ref": "#/entities/Transaction"
+      },
+      "description": "User-scoped subcollection of income and expense transactions."
+    },
+    "/users/{userId}/budgets/{budgetId}": {
+      "schema": {
+        "$ref": "#/entities/CategoryBudget"
+      },
+      "description": "User-scoped subcollection of monthly category spending limits."
+    }
+  }
+}
